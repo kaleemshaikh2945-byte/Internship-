@@ -1,0 +1,16 @@
+2026-07-01 12:07:56 | WARNING  | trading_bot | client:__init__:57 | Running in DRY-RUN mode: no real API calls will be made.
+2026-07-01 12:07:56 | INFO     | trading_bot | client:place_order:80 | Placing order -> symbol=BTCUSDT side=BUY type=MARKET qty=0.01 price=None stopPrice=None
+2026-07-01 12:07:56 | DEBUG    | trading_bot | client:place_order:89 | Full order request payload: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.01}
+2026-07-01 12:07:56 | INFO     | trading_bot | client:_mock_response:138 | [DRY-RUN] Simulated order response -> orderId=1000001 status=FILLED
+2026-07-01 12:07:56 | DEBUG    | trading_bot | client:_mock_response:143 | [DRY-RUN] Full simulated response payload: {'orderId': 1000001, 'symbol': 'BTCUSDT', 'status': 'FILLED', 'clientOrderId': 'dryrun_1000001', 'price': '0', 'avgPrice': '50000.0', 'origQty': '0.01', 'executedQty': '0.01', 'side': 'BUY', 'type': 'MARKET', 'timeInForce': 'GTC'}
+2026-07-01 12:08:03 | WARNING  | trading_bot | client:__init__:57 | Running in DRY-RUN mode: no real API calls will be made.
+2026-07-01 12:08:03 | INFO     | trading_bot | client:place_order:80 | Placing order -> symbol=BTCUSDT side=SELL type=LIMIT qty=0.02 price=60000.0 stopPrice=None
+2026-07-01 12:08:03 | DEBUG    | trading_bot | client:place_order:89 | Full order request payload: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.02, 'price': 60000.0, 'timeInForce': 'GTC'}
+2026-07-01 12:08:03 | INFO     | trading_bot | client:_mock_response:138 | [DRY-RUN] Simulated order response -> orderId=1000001 status=NEW
+2026-07-01 12:08:03 | DEBUG    | trading_bot | client:_mock_response:143 | [DRY-RUN] Full simulated response payload: {'orderId': 1000001, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'dryrun_1000001', 'price': '60000.0', 'avgPrice': '0', 'origQty': '0.02', 'executedQty': '0', 'side': 'SELL', 'type': 'LIMIT', 'timeInForce': 'GTC'}
+2026-07-01 12:08:03 | WARNING  | trading_bot | client:__init__:57 | Running in DRY-RUN mode: no real API calls will be made.
+2026-07-01 12:08:03 | INFO     | trading_bot | client:place_order:80 | Placing order -> symbol=ETHUSDT side=SELL type=STOP qty=0.5 price=3200.0 stopPrice=3250.0
+2026-07-01 12:08:03 | DEBUG    | trading_bot | client:place_order:89 | Full order request payload: {'symbol': 'ETHUSDT', 'side': 'SELL', 'type': 'STOP', 'quantity': 0.5, 'price': 3200.0, 'stopPrice': 3250.0, 'timeInForce': 'GTC'}
+2026-07-01 12:08:03 | INFO     | trading_bot | client:_mock_response:138 | [DRY-RUN] Simulated order response -> orderId=1000001 status=NEW
+2026-07-01 12:08:03 | DEBUG    | trading_bot | client:_mock_response:143 | [DRY-RUN] Full simulated response payload: {'orderId': 1000001, 'symbol': 'ETHUSDT', 'status': 'NEW', 'clientOrderId': 'dryrun_1000001', 'price': '3200.0', 'avgPrice': '0', 'origQty': '0.5', 'executedQty': '0', 'side': 'SELL', 'type': 'STOP', 'timeInForce': 'GTC'}
+2026-07-01 12:08:04 | ERROR    | trading_bot | cli:main:69 | Input validation failed: Price is required for LIMIT orders.
