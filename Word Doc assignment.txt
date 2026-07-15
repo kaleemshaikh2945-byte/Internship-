@@ -1,0 +1,66 @@
+import pandas as pd
+# Load datasets
+historical = pd.read_csv("historical_data.csv")
+fear_greed = pd.read_csv("fear_greed_index.csv")
+
+print(historical.head())
+print(fear_greed.head())
+historical['time'] = pd.to_datetime(historical['time'])
+
+historical = historical.drop_duplicates()
+
+historical = historical.fillna(0)
+: fear_greed['date'] = pd.to_datetime(fear_greed['date'])
+: Step 3: Merge datasets
+historical['date'] = historical['time'].dt.date
+fear_greed['date'] = fear_greed['date'].dt.date
+
+merged = historical.merge(
+    fear_greed,
+    on='date',
+    how='left'
+)
+Step 4: Exploratory Data Analysis (EDA)
+Questions to answer
+1. Average PnL during Fear
+merged.groupby("classification")["closedPnL"].mean()
+Number of BUY vs SELL
+merged["side"].value_counts()
+Highest leverage used
+merged.groupby("classification")["leverage"].mean()
+Average trade size
+merged.groupby("classification")["size"].mean()
+Best performing traders
+merged.groupby("account")["closedPnL"].sum().sort_values(ascending=False)
+Step 5: Visualizations
+import matplotlib.pyplot as plt
+import seaborn as sns
+PnL by Sentiment
+sns.boxplot(
+    x="classification",
+    y="closedPnL",
+    data=merged
+)
+
+plt.show()
+BUY vs SELL
+sns.countplot(
+    x="side",
+    hue="classification",
+    data=merged
+)
+
+plt.show()
+Average Leverage
+sns.barplot(
+    x="classification",
+    y="leverage",
+    data=merged
+)
+
+plt.show()
+Daily PnL
+merged.groupby("date")["closedPnL"].sum().plot(figsize=(12,5))
+plt.show()
+Step 6: Insights 
+Step 7:Recomendations Remove all text,emojis and timing and provide me the word doc
